@@ -65,14 +65,14 @@
                     <span class="font-bold text-xl tracking-tight text-gray-900">Nav-Vishwas</span>
                 </div>
                 <div class="hidden md:flex space-x-8">
-                    <a href="#problem" class="text-gray-600 hover:text-brand transition">The Problem</a>
-                    <a href="#features" class="text-gray-600 hover:text-brand transition">Features</a>
-                    <a href="#roadmap" class="text-gray-600 hover:text-brand transition">Roadmap</a>
-                    <a href="#market" class="text-gray-600 hover:text-brand transition">Market</a>
+                    <a href="#problem" class="text-gray-600 hover:text-brand transition font-semibold">The Problem</a>
+                    <a href="#features" class="text-gray-600 hover:text-brand transition font-semibold">Features</a>
+                    <a href="#roadmap" class="text-gray-600 hover:text-brand transition font-semibold">Roadmap</a>
+                    <a href="#market" class="text-gray-600 hover:text-brand transition font-semibold">Market</a>
                 </div>
                 <div>
-                    <button onclick="toggleScanner()" class="bg-brand hover:bg-brand-dark text-white px-5 py-2 rounded-full font-bold transition shadow-md">
-                        Try Scanner
+                    <button onclick="toggleDemo()" class="bg-brand hover:bg-brand-dark text-white px-6 py-2.5 rounded-full font-black transition shadow-[0_4px_14px_0_rgba(2,132,199,0.39)] hover:shadow-[0_6px_20px_rgba(2,132,199,0.23)] hover:-translate-y-0.5">
+                        <i class="fa-solid fa-play mr-2"></i> Watch Demo
                     </button>
                 </div>
             </div>
@@ -80,19 +80,20 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="pt-32 pb-24 bg-gradient-to-b from-brand-light to-white overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 class="reveal text-5xl md:text-7xl font-black text-gray-900 mb-6 leading-tight tracking-tighter">
+    <section class="pt-32 pb-24 bg-gradient-to-b from-brand-light via-white to-white overflow-hidden relative">
+        <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-brand/5 rounded-full blur-3xl -z-10 translate-x-1/2 -translate-y-1/2"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h1 class="reveal text-5xl md:text-8xl font-black text-gray-900 mb-6 leading-[1.1] tracking-tighter">
                 Uncluttering Packaging.<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-brand to-teal-500">Empowering Consumers.</span>
             </h1>
-            <p class="reveal delay-100 text-xl md:text-2xl text-gray-600 mb-10 max-w-3xl mx-auto font-medium">
+            <p class="reveal delay-100 text-xl md:text-3xl text-gray-600 mb-10 max-w-4xl mx-auto font-semibold leading-snug">
                 Scan the QR code on the back of any supported product to instantly read clear, scalable details. No more squinting at tiny fonts.
             </p>
             <div class="reveal delay-200 flex flex-col sm:flex-row justify-center gap-5">
-                <button onclick="toggleScanner()" class="bg-brand hover:bg-brand-dark text-white px-10 py-4 rounded-full text-lg font-bold transition-all hover:scale-105 hover:shadow-2xl shadow-xl flex items-center justify-center gap-3">
-                    <i class="fa-solid fa-camera"></i> Live Scan Now
+                <button onclick="toggleDemo()" class="bg-brand hover:bg-brand-dark text-white px-10 py-5 rounded-full text-xl font-black transition-all hover:scale-105 hover:shadow-[0_0_40px_rgba(2,132,199,0.4)] shadow-xl flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-mobile-screen-button"></i> Try Interactive Demo
                 </button>
-                <a href="#features" class="bg-white hover:bg-gray-50 text-gray-900 border border-gray-200 px-10 py-4 rounded-full text-lg font-bold transition-all hover:scale-105 hover:shadow-xl shadow-md flex items-center justify-center">
+                <a href="#features" class="bg-white hover:bg-gray-50 text-gray-900 border-2 border-gray-200 px-10 py-5 rounded-full text-xl font-black transition-all hover:scale-105 hover:shadow-xl shadow-md flex items-center justify-center">
                     Learn More
                 </a>
             </div>
@@ -191,59 +192,218 @@
         <div class="max-w-7xl mx-auto px-4">
             <div class="flex justify-center items-center gap-2 mb-6 text-white">
                 <i class="fa-solid fa-qrcode text-brand text-2xl"></i>
-                <span class="font-bold text-xl tracking-tight">Project Nav-Vishwas</span>
+                <span class="font-black text-2xl tracking-tight">Project Nav-Vishwas</span>
             </div>
-            <p>&copy; 2026 Project Nav-Vishwas. All rights reserved.</p>
+            <p class="font-medium">&copy; 2026 Project Nav-Vishwas. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- Interactive Scanner Modal (Mockup) -->
-    <div id="scannerModal" class="fixed inset-0 bg-black bg-opacity-90 z-[60] hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl w-full max-w-md overflow-hidden relative">
+    <!-- Interactive Demo Modal -->
+    <div id="demoModal" class="fixed inset-0 bg-gray-900/95 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4">
+        <div class="bg-gray-50 rounded-[2rem] w-full max-w-md h-[80vh] overflow-hidden relative shadow-2xl border border-gray-200 flex flex-col">
             <!-- Header -->
-            <div class="p-4 border-b flex justify-between items-center bg-gray-50">
-                <h3 class="font-bold text-lg"><i class="fa-solid fa-camera text-brand mr-2"></i> Live Scanner</h3>
-                <button onclick="toggleScanner()" class="text-gray-500 hover:text-red-500 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            <div class="p-5 border-b bg-white flex justify-between items-center shadow-sm z-40 relative">
+                <h3 class="font-black text-lg text-gray-900"><i class="fa-solid fa-mobile-screen-button text-brand mr-2"></i> Nav-Vishwas Demo</h3>
+                <button onclick="toggleDemo()" class="text-gray-400 hover:text-red-500 text-2xl transition bg-gray-100 hover:bg-red-50 w-8 h-8 rounded-full flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
             </div>
             
-            <!-- Camera Viewfinder -->
-            <div class="bg-gray-800 h-80 relative flex items-center justify-center">
-                <!-- Framing Box -->
-                <div class="w-48 h-48 border-2 border-dashed border-white relative">
-                    <!-- Corner Accents -->
-                    <div class="absolute -top-1 -left-1 w-4 h-4 border-t-4 border-l-4 border-brand"></div>
-                    <div class="absolute -top-1 -right-1 w-4 h-4 border-t-4 border-r-4 border-brand"></div>
-                    <div class="absolute -bottom-1 -left-1 w-4 h-4 border-b-4 border-l-4 border-brand"></div>
-                    <div class="absolute -bottom-1 -right-1 w-4 h-4 border-b-4 border-r-4 border-brand"></div>
-                    
-                    <!-- Animated Scan Line -->
-                    <div class="scan-line"></div>
+            <!-- Demo Content Area -->
+            <div class="flex-1 overflow-y-auto overflow-x-hidden relative bg-gray-50" id="demoContainer">
+                
+                <!-- View 1: Start Demo -->
+                <div id="demo-step-1" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center transition-all duration-500 opacity-100 z-30">
+                    <div class="w-32 h-32 bg-white rounded-3xl shadow-xl flex items-center justify-center mb-8 border border-gray-100 relative">
+                        <i class="fa-solid fa-bottle-droplet text-6xl text-brand"></i>
+                        <div class="absolute -bottom-3 -right-3 bg-white p-2 rounded-xl shadow-lg border border-gray-100">
+                            <i class="fa-solid fa-qrcode text-xl text-gray-900"></i>
+                        </div>
+                    </div>
+                    <h4 class="text-2xl font-black text-gray-900 mb-3">Consumer Experience</h4>
+                    <p class="text-gray-500 mb-8 font-medium leading-relaxed">Experience what a consumer sees when they scan a Nav-Vishwas dynamic QR code on a medicine bottle.</p>
+                    <button onclick="startDemoScan()" class="bg-brand hover:bg-brand-dark w-full text-white px-8 py-4 rounded-xl text-lg font-bold transition-all shadow-lg hover:shadow-[0_0_20px_rgba(2,132,199,0.3)] flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-camera"></i> Simulate Live Scan
+                    </button>
                 </div>
-                <p class="absolute bottom-4 text-white text-sm opacity-70">Point at product QR code</p>
+
+                <!-- View 2: Scanning -->
+                <div id="demo-step-2" class="absolute inset-0 flex flex-col items-center justify-center bg-gray-900 text-white p-6 transition-all duration-500 scale-95 opacity-0 pointer-events-none z-20">
+                    <div class="w-48 h-48 border-2 border-dashed border-gray-600 relative rounded-xl flex items-center justify-center mb-6 bg-gray-800/50">
+                        <i class="fa-solid fa-qrcode text-7xl text-gray-400"></i>
+                        <!-- Corner Accents -->
+                        <div class="absolute -top-1 -left-1 w-6 h-6 border-t-4 border-l-4 border-brand rounded-tl-lg"></div>
+                        <div class="absolute -top-1 -right-1 w-6 h-6 border-t-4 border-r-4 border-brand rounded-tr-lg"></div>
+                        <div class="absolute -bottom-1 -left-1 w-6 h-6 border-b-4 border-l-4 border-brand rounded-bl-lg"></div>
+                        <div class="absolute -bottom-1 -right-1 w-6 h-6 border-b-4 border-r-4 border-brand rounded-br-lg"></div>
+                        <!-- Animated Scan Line -->
+                        <div class="scan-line rounded-full shadow-[0_0_15px_#10b981]"></div>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Scanning...</h4>
+                    <p class="text-brand-light text-sm">Authenticating Live Camera Feed</p>
+                </div>
+
+                <!-- View 3: Result & Med-Sync -->
+                <div id="demo-step-3" class="absolute inset-x-0 top-0 min-h-full bg-white transition-all duration-500 translate-y-10 opacity-0 pointer-events-none z-10">
+                    <div class="bg-gradient-to-br from-brand to-brand-dark p-6 text-white rounded-b-3xl shadow-md">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="bg-white/20 p-3 rounded-xl backdrop-blur-sm">
+                                <i class="fa-solid fa-bottle-droplet text-3xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-black">CofQ Cough Syrup</h2>
+                                <p class="text-brand-light font-medium text-sm">100ml • Batch #8922A</p>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 rounded-xl p-3 flex justify-between items-center backdrop-blur-md border border-white/20">
+                            <div>
+                                <p class="text-xs text-brand-light uppercase font-bold tracking-wider mb-1">Expiry Date</p>
+                                <p class="font-black text-xl text-green-300">NOV 2027</p>
+                            </div>
+                            <div class="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-xs font-bold border border-green-500/30">
+                                Safe to use
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 space-y-5 pb-24">
+                        <!-- Smart Med-Sync USP -->
+                        <div class="bg-teal-50 rounded-2xl p-5 border border-teal-100 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 bg-teal-500 text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl uppercase tracking-wider shadow-sm">USP Feature</div>
+                            <h3 class="font-black text-gray-900 mb-2 flex items-center gap-2 mt-2">
+                                <i class="fa-solid fa-file-prescription text-teal-600"></i> Smart Med-Sync
+                            </h3>
+                            <p class="text-sm text-gray-600 mb-4 font-medium leading-relaxed">Scan your doctor's prescription. AI will instantly set automated dosage reminders for this medication.</p>
+                            
+                            <div id="med-sync-action">
+                                <button onclick="simulateOCR()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3.5 rounded-xl transition shadow-md hover:shadow-lg flex items-center justify-center gap-2 text-sm">
+                                    <i class="fa-solid fa-camera"></i> Scan Prescription Now
+                                </button>
+                            </div>
+                            
+                            <!-- Hidden Success State -->
+                            <div id="med-sync-success" class="hidden bg-white rounded-xl p-4 border border-teal-100 shadow-sm mt-3 border-l-4 border-l-teal-500">
+                                <div class="flex items-start gap-3">
+                                    <div class="bg-teal-100 text-teal-600 p-2 rounded-full mt-0.5">
+                                        <i class="fa-solid fa-bell"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-black text-gray-900 text-sm">Reminders Synced!</p>
+                                        <p class="text-xs text-gray-600 mt-1 font-medium">Take <strong>10ml</strong>, twice a day (After meals) for 5 days.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Basic Details -->
+                        <div>
+                            <h3 class="font-bold text-gray-900 mb-3 text-lg">Clear Details</h3>
+                            <div class="space-y-2 text-sm text-gray-700 font-medium">
+                                <div class="bg-gray-50 p-3 rounded-xl border border-gray-100">
+                                    <span class="text-gray-500 text-xs block mb-1">Uses</span>
+                                    Relieves dry cough, throat irritation, and common cold symptoms.
+                                </div>
+                                <div class="bg-gray-50 p-3 rounded-xl border border-gray-100">
+                                    <span class="text-gray-500 text-xs block mb-1">Warning</span>
+                                    <span class="text-amber-600"><i class="fa-solid fa-triangle-exclamation mr-1"></i> May cause drowsiness. Do not drive after taking.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
             
-            <!-- Alerts / Rules -->
-            <div class="p-4 bg-yellow-50 text-yellow-800 text-sm flex items-start gap-2 border-t border-yellow-200">
-                <i class="fa-solid fa-triangle-exclamation mt-1"></i>
-                <p><strong>Strict Rule enforced:</strong> Gallery uploads disabled. Please use live camera to verify product authenticity.</p>
+            <!-- Sticky Bottom Warning -->
+            <div class="absolute bottom-0 left-0 w-full p-3 bg-amber-50 text-amber-900 text-xs flex items-center gap-2 border-t border-amber-200 z-40">
+                <i class="fa-solid fa-shield-halved text-lg text-amber-500"></i>
+                <p class="font-medium"><strong>Strict Rule:</strong> No gallery uploads allowed. Enforces live physical product presence.</p>
             </div>
         </div>
     </div>
 
-    <!-- Script for Modal -->
+    <!-- Script for Modal and Animation -->
     <script>
-        // Modal Functionality
-        function toggleScanner() {
-            const modal = document.getElementById('scannerModal');
+        // Demo Functionality State
+        let demoTimeout1, demoTimeout2;
+
+        function toggleDemo() {
+            const modal = document.getElementById('demoModal');
             if (modal.classList.contains('hidden')) {
                 modal.classList.remove('hidden');
-                // Prevent background scrolling
                 document.body.style.overflow = 'hidden';
+                resetDemo(); // Ensure fresh state every time it opens
             } else {
                 modal.classList.add('hidden');
-                // Restore background scrolling
                 document.body.style.overflow = 'auto';
+                clearTimeout(demoTimeout1);
+                clearTimeout(demoTimeout2);
             }
+        }
+
+        function resetDemo() {
+            // Reset visibility classes for views
+            const step1 = document.getElementById('demo-step-1');
+            const step2 = document.getElementById('demo-step-2');
+            const step3 = document.getElementById('demo-step-3');
+
+            step1.className = 'absolute inset-0 flex flex-col items-center justify-center p-6 text-center transition-all duration-500 opacity-100 z-30';
+            step2.className = 'absolute inset-0 flex flex-col items-center justify-center bg-gray-900 text-white p-6 transition-all duration-500 scale-95 opacity-0 pointer-events-none z-20';
+            step3.className = 'absolute inset-x-0 top-0 min-h-full bg-white transition-all duration-500 translate-y-10 opacity-0 pointer-events-none z-10';
+            
+            // Reset Med-Sync interaction
+            document.getElementById('med-sync-action').classList.remove('hidden');
+            document.getElementById('med-sync-success').classList.add('hidden');
+            
+            // Scroll to top
+            document.getElementById('demoContainer').scrollTop = 0;
+        }
+
+        function startDemoScan() {
+            const step1 = document.getElementById('demo-step-1');
+            const step2 = document.getElementById('demo-step-2');
+            const step3 = document.getElementById('demo-step-3');
+
+            // Hide step 1, show step 2
+            step1.classList.replace('opacity-100', 'opacity-0');
+            step1.classList.replace('z-30', 'z-10');
+            step1.classList.add('pointer-events-none');
+            
+            step2.classList.replace('opacity-0', 'opacity-100');
+            step2.classList.replace('scale-95', 'scale-100');
+            step2.classList.replace('pointer-events-none', 'pointer-events-auto');
+            step2.classList.replace('z-20', 'z-30');
+
+            // Simulate 2 second scan time, then slide up step 3
+            demoTimeout1 = setTimeout(() => {
+                step2.classList.replace('opacity-100', 'opacity-0');
+                step2.classList.replace('pointer-events-auto', 'pointer-events-none');
+                step2.classList.replace('z-30', 'z-10');
+                
+                step3.classList.replace('opacity-0', 'opacity-100');
+                step3.classList.replace('translate-y-10', 'translate-y-0');
+                step3.classList.replace('pointer-events-none', 'pointer-events-auto');
+                step3.classList.replace('z-10', 'z-30');
+            }, 2000);
+        }
+
+        function simulateOCR() {
+            const btn = document.querySelector('#med-sync-action button');
+            const originalHTML = btn.innerHTML;
+            
+            // Show loading state
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Parsing AI Prescription...';
+            btn.disabled = true;
+            btn.classList.add('opacity-80');
+
+            // Simulate AI reading time
+            demoTimeout2 = setTimeout(() => {
+                document.getElementById('med-sync-action').classList.add('hidden');
+                document.getElementById('med-sync-success').classList.remove('hidden');
+                
+                // Reset button background state silently in case they replay demo
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+                btn.classList.remove('opacity-80');
+            }, 1800);
         }
 
         // Scroll Reveal Animation Initialization
